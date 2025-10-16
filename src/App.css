@@ -1,38 +1,196 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
   display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.drum-machine {
+  background: #2d3748;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 100%;
+}
+
+.drum-container {
+  display: flex;
   flex-direction: column;
+  gap: 30px;
+}
+
+.drum-pads {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.drum-pad {
+  background: linear-gradient(145deg, #4a5568, #2d3748);
+  border: 2px solid #667eea;
+  border-radius: 12px;
+  height: 80px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  user-select: none;
+  position: relative;
+  overflow: hidden;
 }
 
-.App-link {
-  color: #61dafb;
+.drum-pad::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.drum-pad:hover::before {
+  left: 100%;
+}
+
+.drum-pad:hover {
+  background: linear-gradient(145deg, #5a67d8, #4c51bf);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.drum-pad:active,
+.drum-pad.active {
+  background: linear-gradient(145deg, #805ad5, #6b46c1);
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.display {
+  background: #1a202c;
+  border: 2px solid #667eea;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #68d391;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 1px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Keyboard key labels */
+.drum-pad::after {
+  content: attr(data-key);
+  position: absolute;
+  bottom: 5px;
+  right: 8px;
+  font-size: 0.7rem;
+  color: #a0aec0;
+  font-weight: normal;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .drum-machine {
+    padding: 20px;
+    margin: 10px;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .drum-pads {
+    gap: 10px;
   }
+  
+  .drum-pad {
+    height: 70px;
+    font-size: 1.3rem;
+  }
+  
+  .display {
+    font-size: 1.1rem;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  .drum-pad {
+    height: 60px;
+    font-size: 1.1rem;
+  }
+  
+  .display {
+    font-size: 1rem;
+    padding: 12px;
+  }
+}
+
+/* Animation for display text */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.display {
+  animation: pulse 2s infinite;
+}
+
+/* Focus styles for accessibility */
+.drum-pad:focus {
+  outline: 3px solid #68d391;
+  outline-offset: 2px;
+}
+
+/* Volume control (optional enhancement) */
+.volume-control {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e2e8f0;
+}
+
+.volume-control input {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #4a5568;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.volume-control input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #667eea;
+  cursor: pointer;
 }
